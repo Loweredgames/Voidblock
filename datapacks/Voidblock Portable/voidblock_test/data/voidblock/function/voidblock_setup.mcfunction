@@ -5,20 +5,29 @@
 #READING THE COPYRIGHT (C): <https://www.minecraft.net/en-us/terms>
 
 
-##Function Setup Test
+#Functions Setup Test
+
+
+##Functions Islands Setup
 function voidblock:islands/default
 function voidblock:islands/large
 function voidblock:islands/small
 function voidblock:islands/very_small
 function voidblock:import
-function voidblock:setup_global
+
+
+##Functions Structures Setup
 function voidblock:structures_test/generated_test_structures
 function voidblock:structures_test/generated_biome
 function voidblock:structures_test/warning_message/fix_custom_world
 function voidblock:structures_test/warning_message/warning_level.dat
-function voidblock:structures_test/wall_texts_sign
-function voidblock:versions/changelog/building
-function voidblock:versions/version_pvn
+
+
+##Functions Version Setup
+function voidblock:versions/setup_version
+
+
+##Functions Misc
 function voidblock:versions/debug
 function voidblock:multiplayer_setup
 #function Voidblock:test/ (da fare in futuro)

@@ -10,8 +10,33 @@ execute as @a[scores={Voidblock_install=1..}] run scoreboard players set @a PID_
 execute as @a[scores={Voidblock_multiplayer_join=2}] run scoreboard players set @a PID_0_mc263 24000
 
 
-##Voidblock PID VERSIONS (LASCIARE SEMPRE COSI)
+##VERSION CHANGELOG FUNCTION (LASCIARE SEMPRE COSI)
+function voidblock:versions/changelog/building
+
+
+##VERSION PVN FUNCTION (LASCIARE SEMPRE COSI)
+function voidblock:versions/version_pvn
+function voidblock:versions/pvn_remove
+
+
+##FUNCTION Setup PID VERSIONS FUNCTION (AGGIUNGERE QUI TUTTE LE FUNZIONI SE SERVONO CON ALLA FINE LA VERSIONE SPECIFICA SENZA IL PUNTO COME: 121, 1212 ecc...)
 function voidblock:versions/pid_setup
+function voidblock:versions/update_pid
+function voidblock:versions/subpid/update_subpid
+function voidblock:versions/pid_remove
+function voidblock:versions/pid_old
+
+
+##SETUP WALL TEXTS SIGN VERSIONS
+function voidblock:structures/wall_texts_sign
+
+
+##SCOREBOARD PID VERSIONS RESET LOOP (AGGIUNGERE IL LOOP)
+execute as @a[scores={PID_1_mctest=2000000..}] run scoreboard players set @a PID_1_mctest 10000
+execute as @a[scores={PID_0_mc261=2000000..}] run scoreboard players set @a PID_0_mc261 10000
+execute as @a[scores={PID_0_mc262=2000000..}] run scoreboard players set @a PID_0_mc262 10000
+execute as @a[scores={PID_0_mc263=2000000..}] run scoreboard players set @a PID_0_mc263 10000
+execute as @a[scores={PID_0_mc264=2000000..}] run scoreboard players set @a PID_0_mc264 10000
 
 
 ##Voidblock PID VERSION WARNING (CAMBIARE SOLO SE NON CI SONO CONVERSIONI, DISABILITARE LA SECONDA RIGA SE C'E IL PID)
