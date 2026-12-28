@@ -3,11 +3,11 @@
 
 "Edition": "JAVA EDITION",
 
-"Release Versions": "7.3.3 [Rebranding Update]",
+"Release Versions": "7.4.0 [Rebranding Update]",
 
-"Release Building": "JE-26.1.2>26.3-7.3.3-Voidblock:7.3.3",
+"Release Building": "JE-26.1.2>26.4-7.4.0-Voidblock:7.4.0",
 
-"Nightly Building": "JE-26.1.2>26.3-7.3.3-Voidblock:NIGHTLY_BUILDING_22.11.2026.11838a_[main]",
+"Nightly Building": "JE-26.1.2>26.4-7.4.0-Voidblock:NIGHTLY_BUILDING_28.12.2026.11353a_[main]",
 
 "Data_pack": "TRUE",
 
@@ -23,7 +23,7 @@
 
 "Sub Protocol Identifier Data": "SUBPID_0_mc264",
 
-"Github_Tag": "26.4_JE-0",
+"Github_Tag": "26.4_JE-0a",
 
 "Github":"https://github.com/Loweredgames/Voidblock",
 

@@ -1,0 +1,31 @@
+{
+"Name": "Voidblock",
+
+"Edition": "JAVA EDITION",
+
+"Release Versions": "7.4.0 [Rebranding Update]",
+
+"Release Building": "JE-26.1.2>26.4-7.4.0-Voidblock:7.4.0",
+
+"Nightly Building": "JE-26.1.2>26.4-7.4.0-Voidblock:NIGHTLY_BUILDING_28.12.2026.11353a_[main]",
+
+"Data_pack": "TRUE",
+
+"Resource_pack": "TRUE",
+
+"Translations_Version": "Ultimo Aggiornamento delle Traduzioni: 16.10.2026 alle 17:15",
+
+"Custom Structures World": "26.3_1.0",
+
+"Protocol Version": "PVN_0_mc264",
+
+"Protocol Identifier Data": "PID_0_mc263",
+
+"Sub Protocol Identifier Data": "SUBPID_0_mc263",
+
+"Github_Tag": "26.4_JE-0a",
+
+"Github":"https://github.com/Loweredgames/Voidblock",
+
+"Website":"https://Loweredgames.github.io/BlockMapsChangelogs/"
+}
