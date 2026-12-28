@@ -5,7 +5,7 @@ name: Create Builds
 on:
   push:
     paths:
-      - 'datapacks/Voidblock datapacks/data/voidblock/function/versions/changelog/building_version.json'
+      - 'datapacks/Voidblock Portable/voidblock_mc*/data/voidblock/function/versions/changelog/building_version.json'
 
 jobs:
   # Job per controllare quali versioni sono state modificate:
@@ -25,8 +25,8 @@ jobs:
         id: check
         shell: bash
         run: |
-          # Definisce il percorso del file da controllare:
-          FILE="datapacks/Voidblock datapacks/data/voidblock/function/versions/changelog/building_version.json"
+          # Definisce il percorso comune delle versioni locali:
+          FILE_PATTERN="datapacks/Voidblock Portable/voidblock_mc*/data/voidblock/function/versions/changelog/building_version.json"
           
           # Gestisce il caso del primo commit:
           if ! git rev-parse HEAD^ >/dev/null 2>&1; then
@@ -36,25 +36,30 @@ jobs:
             exit 0
           fi
           
-          # Confronta le versioni Release tra commit precedente e attuale:
-          OLD_RELEASE=$(git show HEAD^:"$FILE" | grep '"Release Building"' || echo "")
-          NEW_RELEASE=$(git show HEAD:"$FILE" | grep '"Release Building"' || echo "")
-          OLD_NIGHTLY=$(git show HEAD^:"$FILE" | grep '"Nightly Building"' || echo "")
-          NEW_NIGHTLY=$(git show HEAD:"$FILE" | grep '"Nightly Building"' || echo "")
-          
-          # Imposta i flag per i cambiamenti Release:
-          if [ "$OLD_RELEASE" != "$NEW_RELEASE" ]; then
-            echo "release_changed=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "release_changed=false" >> "$GITHUB_OUTPUT"
-          fi
-          
-          # Imposta i flag per i cambiamenti Nightly:
-          if [ "$OLD_NIGHTLY" != "$NEW_NIGHTLY" ]; then
-            echo "nightly_changed=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "nightly_changed=false" >> "$GITHUB_OUTPUT"
-          fi
+          # Recupera solo i file delle versioni modificati nel commit:
+          mapfile -t FILES < <(git diff --name-only HEAD^ HEAD -- "$FILE_PATTERN")
+
+          RELEASE_CHANGED=false
+          NIGHTLY_CHANGED=false
+
+          # Confronta Release e Nightly in ogni versione modificata:
+          for FILE in "${FILES[@]}"; do
+            OLD_RELEASE=$(git show HEAD^:"$FILE" 2>/dev/null | grep '"Release Building"' || echo "")
+            NEW_RELEASE=$(git show HEAD:"$FILE" 2>/dev/null | grep '"Release Building"' || echo "")
+            OLD_NIGHTLY=$(git show HEAD^:"$FILE" 2>/dev/null | grep '"Nightly Building"' || echo "")
+            NEW_NIGHTLY=$(git show HEAD:"$FILE" 2>/dev/null | grep '"Nightly Building"' || echo "")
+
+            if [ "$OLD_RELEASE" != "$NEW_RELEASE" ]; then
+              RELEASE_CHANGED=true
+            fi
+
+            if [ "$OLD_NIGHTLY" != "$NEW_NIGHTLY" ]; then
+              NIGHTLY_CHANGED=true
+            fi
+          done
+
+          echo "release_changed=$RELEASE_CHANGED" >> "$GITHUB_OUTPUT"
+          echo "nightly_changed=$NIGHTLY_CHANGED" >> "$GITHUB_OUTPUT"
 
   # Job per creare il build Release:
   release_build:
