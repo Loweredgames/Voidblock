@@ -20,7 +20,7 @@ JE-<build_minima-mc>><build_corrente-mc>-<versione_voidblock>-Voidblock:<identif
 Esempio reale:
 
 ```text
-JE-26.1.2>26.4-7.4.0-Voidblock:7.4.0
+JE-26.1.2>26.4.1-7.4.0-Voidblock:7.4.0
 ```
 
 L'esempio indica:
