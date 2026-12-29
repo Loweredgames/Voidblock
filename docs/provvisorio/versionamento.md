@@ -11,10 +11,10 @@ Una release Voidblock viene identificata da quattro elementi:
 3. **Versione Voidblock**: per esempio `7.4.0`.
 4. **Tipo di build**: `BUILDING`, `PRE_RELEASE`, `RELEASE_CANDIDATE` o `RELEASE`.
 
-Il formato completo usa la build minima supportata, la build Minecraft attuale e la versione Voidblock:
+Il formato completo usa la build minima di Minecraft supportata, la build Minecraft attuale e la versione Voidblock:
 
 ```text
-JE-<build_minima>><build_corrente>-<versione_voidblock>-Voidblock:<identificatore>
+JE-<build_minima-mc>><build_corrente-mc>-<versione_voidblock>-Voidblock:<identificatore>
 ```
 
 Esempio reale:
