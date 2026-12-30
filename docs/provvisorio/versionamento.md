@@ -340,8 +340,8 @@ Le serie principali hanno queste caratteristiche:
 - ogni versione `8.X.X` appartiene alla serie Maggiore `8`;
 - ogni nuova serie viene creata al passaggio alla successiva **Versione Maggiore**;
 - il ramo `8.X.X` contiene tutte le versioni Minori della linea Voidblock `8`;
-- una sola serie può distribuire contemporaneamente il latest e una o più linee LTS;
-- una **Versione Minore** può diventare LTS senza cambiare ramo.
+- una sola serie può distribuire internamente contemporaneamente il latest e LTS, durante la distribuzione e la compilazione del file zip ricordarsi di rimuovere gli overlay LTS per ridure il peso del datapack;
+- una **Versione Minore** può diventare LTS senza cambiare ramo ed è dentro la stessa cartella latest.
 
 Il ramo `main` rappresenta lo sviluppo attualmente principale. Quando viene avviata una nuova serie Maggiore, il ramo corrispondente resta separato da `main` e dalle serie precedenti e contiene tutte le sue versioni Minori, sia LTS sia stabili.
 
@@ -368,24 +368,24 @@ In questo esempio:
 In una serie come `8.X.X` possono convivere:
 
 - il codice della release attiva;
-- il codice di una o più release LTS;
+- il codice di una o più release LTS, solo internamente. durante la distribuzione viene separata tra la versione ultima e quella LTS;
 - gli overlay Minecraft associati a ogni versione;
 - le funzioni PVN, PID e SUBPID necessarie;
 - i protocolli di conversione;
-- gli avvisi LTS e obsoleta.
+- gli avvisi LTS e obsoleta, solo nelle versioni LTS.
 
-Questa organizzazione evita la gestione di un ramo Git separato per ogni **Versione Minore** e permette di mantenere tutte le versioni della stessa serie Maggiore da un'unica base.
+Questa organizzazione evita la gestione di un ramo Git separato per ogni **Versione Minore** e permette di mantenere tutte le versioni della stessa serie Maggiore da un'unica base e risparmiare tempo, la filosofia rimane sempre la stessa. quando si pubblica una versione di manutenzione per una linea LTS interna a `8.X.X`, la modifica viene applicata agli overlay ancora supportati e viene incrementata solo la parte finale della versione, la versione viene separata e trattata come versione apparte:
 
-Quando si pubblica una versione di manutenzione per una linea LTS interna a `8.X.X`, la modifica viene applicata agli overlay ancora supportati e viene incrementata solo la parte finale della versione:
-
+LTS:
 ```text
-8.1.0 → 8.1.1 → 8.1.2
+8.1.0 → 8.1.1 → 8.1.2 → 8.1.10 ecc.
 ```
 
 La linea attiva continua a avanzare separatamente:
 
+Stabile, ultima:
 ```text
-8.2.0 → 8.2.1 → 8.3.0
+8.2.0 → 8.2.1 (Fix rapido) → 8.3.0 → 8.4.0 ecc.
 ```
 
 ### Relazione tra linea attiva e linee LTS
@@ -395,18 +395,22 @@ Il workflow di sviluppo segue questa direzione:
 ```text
 main o 8.X.X
     │
-    ├── Nuova modifica o funzionalità per 8.2.0
-    │
     ▼
-Versione Minecraft più recente
-    │
-    ├──► Verifica del backporting
+Nuova modifica o funzionalità per 8.X.X
+    ▲       │
+    │       ▼
+    │   Verifica del backporting
     │       │
     │       ├──► 8.1.X, se ancora in LTS
     │       ├──► 7.5.X, se presente in una serie precedente
-    │       └──► altre linee LTS compatibili
+    │       │
+    └───────┘
     │
-    └──► Nuova release stabile
+    ▼
+Versione Minecraft più recente, ultimo Drop
+    │
+    ▼
+Nuova release stabile/Nuova versione LTS
 ```
 
 Una modifica viene prima sviluppata sulla linea attiva. Se il backporting è approvato, viene adattata e applicata agli overlay LTS della stessa serie o delle serie precedenti. Il numero della **Versione di Manutenzione** viene incrementato separatamente per ogni linea Minore.
@@ -492,4 +496,5 @@ Il workflow GitHub `Create Builds` controlla le modifiche a `building_version.js
 7. aggiornare traduzioni e contenuti promozionali;
 8.  creare il tag GitHub;
 9.  pubblicare il changelog;
-10. distribuire la Release sui canali previsti, come Discord.
+10. durante la distribuzione e la compilazione del file zip ricordarsi di rimuovere gli overlay LTS, e viceversa per le ultime versioni, per ridure il peso del datapack e rimuovere la cartella assets nel resource pack
+11. distribuire la Release sui canali previsti, come Discord.
