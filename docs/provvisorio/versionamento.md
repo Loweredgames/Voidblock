@@ -393,24 +393,25 @@ Stabile, ultima:
 Il workflow di sviluppo segue questa direzione:
 
 ```text
-main o 8.X.X
+Main o 8.2.X nei rami Git (questo è un esempio, puo essere anche un'altra versione)
+    ▲
     │
     ▼
-Nuova modifica o funzionalità per 8.X.X
+Nuove modifiche o funzionalità per la 8.2.X
     ▲       │
     │       ▼
-    │   Verifica del backporting
+    │   Verifica del backporting, anche nello stesso commit
     │       │
-    │       ├──► 8.1.X, se ancora in LTS
-    │       ├──► 7.5.X, se presente in una serie precedente
+    │       ├──► Backporting nella 8.1.X LTS (questo è un esempio)
+    │       │
     │       │
     └───────┘
     │
     ▼
-Versione Minecraft più recente, ultimo Drop
+Aggiunta di una nuova versione di Minecraft, ultimo Drop dentro la codebase, quindi dentro il datapack
     │
     ▼
-Nuova release stabile/Nuova versione LTS
+Nuova release stabile/Nuova versione LTS (dipende se deve essere rilasciata la LTS) che viene distribuita. Si separano le versioni di Minecraft alla fine, per allegerire lo zip.
 ```
 
 Una modifica viene prima sviluppata sulla linea attiva. Se il backporting è approvato, viene adattata e applicata agli overlay LTS della stessa serie o delle serie precedenti. Il numero della **Versione di Manutenzione** viene incrementato separatamente per ogni linea Minore.
