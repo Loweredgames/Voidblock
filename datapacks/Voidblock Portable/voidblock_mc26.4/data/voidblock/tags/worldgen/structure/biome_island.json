@@ -15,6 +15,7 @@
     "voidblock:dappled_forest_orange",
     "voidblock:dappled_forest_red",
     "voidblock:dappled_forest_yellow",
+    "voidblock:ice_caves",
     "voidblock:mystery_box_empty",
     "voidblock:mystery_box_charoite",
     "voidblock:mystery_box_malachite",
@@ -23,6 +24,8 @@
     "voidblock:mystery_box_magnetite",
     "voidblock:mystery_box_phantomquartz",
     "voidblock:mystery_box_variscite",
-    "voidblock:mystery_box_sunstone"
+    "voidblock:mystery_box_sunstone",
+    "voidblock:mystery_box_rainbowobsidian",
+    "voidblock:mystery_box_soulshale"
   ]
 }

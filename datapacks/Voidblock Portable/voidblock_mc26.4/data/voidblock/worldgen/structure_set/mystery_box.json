@@ -35,6 +35,14 @@
     {
       "structure": "voidblock:mystery_box_sunstone",
       "weight": 1
+    },
+    {
+      "structure": "voidblock:mystery_box_rainbowobsidian",
+      "weight": 1
+    },
+    {
+      "structure": "voidblock:mystery_box_soulshale",
+      "weight": 1
     }
   ],
   "placement": {
