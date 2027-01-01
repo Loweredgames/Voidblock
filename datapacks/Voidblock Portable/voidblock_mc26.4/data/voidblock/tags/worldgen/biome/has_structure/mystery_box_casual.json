@@ -10,6 +10,9 @@
     "minecraft:taiga",
     "minecraft:ice_caves",
     "minecraft:sulfur_caves",
-    "minecraft:dripstone_caves"
+    "minecraft:dripstone_caves",
+    "minecraft:ocean",
+    "minecraft:deep_ocean",
+    "minecraft:deep_cold_ocean"
   ]
 }
