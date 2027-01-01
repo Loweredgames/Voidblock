@@ -13,4 +13,4 @@
 11. pubblicare il changelog nel sito web;
 12. aggiungere contenuti promozionali;
 13. durante la distribuzione e la compilazione del file zip ricordarsi di **rimuovere gli overlay** LTS, e viceversa per le ultime versioni, per ridure il peso del datapack e rimuovere la cartella assets nel resource pack;
-14. distribuire la Release sui canali previsti, come Discord, Cursedforge ecc. (**Distribuire tutte le Edizioni: Hardcore, Portable, Normale e il Resources pack**);
+14. distribuire la Release sui canali previsti, come Discord, Cursedforge ecc. (**Distribuire tutte le Edizioni: Hardcore, Portable, Mod, Normale e il Resources pack**);
